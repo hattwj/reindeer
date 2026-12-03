@@ -597,6 +597,9 @@ GEM
     uniform_notifier (1.18.0)
     uri (1.1.1)
     useragent (0.16.11)
+    utf8-cleaner (2.0.1)
+      activesupport
+      rack (~> 3.0)
     warden (1.2.9)
       rack (>= 2.0.9)
     webrick (1.9.2)
@@ -634,6 +637,7 @@ DEPENDENCIES
   awesome_print
   bcrypt (>= 3.1.22)
   better_errors
+  bigdecimal
   binding_of_caller
   bootstrap (~> 5.3.2)
   bullet
@@ -709,6 +713,7 @@ DEPENDENCIES
   sprockets-rails
   timeout
   twitter-bootstrap-rails (>= 5.3.0)
+  utf8-cleaner
   webrick (>= 1.8.2)
   whenever
   will_paginate (~> 3.1)
@@ -962,6 +967,7 @@ CHECKSUMS
   uniform_notifier (1.18.0) sha256=4787785556f66f6418486da0f1d78b3239aaff98e2e7938fb05e2062b0ffce9d
   uri (1.1.1) sha256=379fa58d27ffb1387eaada68c749d1426738bd0f654d812fcc07e7568f5c57c6
   useragent (0.16.11) sha256=700e6413ad4bb954bb63547fa098dddf7b0ebe75b40cc6f93b8d54255b173844
+  utf8-cleaner (2.0.1) sha256=2bcf72978a5799f4d37631268932bcd82f65909fe638663b0777bc328144d51d
   warden (1.2.9) sha256=46684f885d35a69dbb883deabf85a222c8e427a957804719e143005df7a1efd0
   webrick (1.9.2) sha256=beb4a15fc474defed24a3bda4ffd88a490d517c9e4e6118c3edce59e45864131
   websocket-driver (0.8.2) sha256=97c556b019bf3410b4961002ac501621e9322d3f8a7bc02161a09301cc4c4146

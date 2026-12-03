@@ -97,7 +97,8 @@ gem "prime"
 gem "descriptive-statistics"
 gem "php-serialize"
 gem "paper_trail"
-
+gem "bigdecimal"
+gem "utf8-cleaner"
 ########################################
 # Importmap (Rails 7.1 supports it)
 ########################################

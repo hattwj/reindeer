@@ -1,0 +1,52 @@
+survey_id	survey_title																		
+624522	SA:Med18:Foundation of Medicine:1-FUND																		
+887795	SA:Med18:Foundation of Medicine:2-BLHD																		
+352355	SA:Med18:Foundation of Medicine:3-SBM																		
+377817	SA:Med18:Foundation of Medicine:4-CPR																		
+838243	SA:Med18:Foundation of Medicine:5-HODI																		
+115373	SA:Med18:Foundation of Medicine:6-NSF																		
+815884	SA:Med18:Foundation of Medicine:7-DEVH																		
+519686	 																		
+851468	SA:Med18:Foundation of Medicine:All Blocks (Graph View)																		
+856292	SA:Med19:Foundation of Medicine:1-FUND																		
+191467	SA:Med19:Foundation of Medicine:2-BLHD																		
+765455	SA:Med19:Foundation of Medicine:3-SBM																		
+394338	SA:Med19:Foundation of Medicine:4-CPR																		
+457387	SA:Med19:Foundation of Medicine:5-HODI																		
+976265	SA:Med19:Foundation of Medicine:6-NSF																		
+377251	SA:Med19:Foundation of Medicine:7-DEVH																		
+695171	SA:Med19:Foundation of Medicine:All Blocks																		
+153794	SA:Med19:Foundation of Medicine:All Blocks (Graph View)																		
+379942	SA:Med19:Foundation of Medicine:FUND (Summary Grade)																		
+979663	SA:Med19:Foundation of Medicine:Preceptorship																		
+211877	SA:Med19:Foundation of Medicine: Remediation																		
+223338	SA:Med20:Foundation of Medicine:1-FUND																		
+156227	SA:Med20:Foundation of Medicine:2-BLHD																		
+998484	SA:Med20:Foundation of Medicine:3-SBM																		
+839222	SA:Med20:Foundation of Medicine:4-CPR																		
+613333	SA:Med20:Foundation of Medicine:5-HODI																		
+365272	SA:Med20:Foundation of Medicine: 6-NSF																		
+777581	SA:Med20:Foundation of Medicine:7-DEVH																		
+712943	SA:Med20:Foundation of Medicine:All Blocks (Graph View)																		
+587195	SA:Med21:Foundation of Medicine:1-FUND																		
+732933	SA:Med21:Foundation of Medicine:2-BLHD																		
+911612	SA:Med21:Foundation of Medicine:3-SBM																		
+647365	SA:Med21:Foundation of Medicine:4-CPR																		
+723278	SA:Med21:Foundation of Medicine:5-HODI																		
+155954	SA:Med21:Foundation of Medicine:6-NSF																		
+387311	SA:Med21:Foundation of Medicine:7-DEVH																		
+398373	SA:Med21:Foundation of Medicine:All Blocks (Graph View)																		
+279267	SA:Med22:Foundation of Medicine:1-FUND																		
+598842	SA:Med22:Foundation of Medicine:2-BLHD																		
+397638	SA:Med22:Foundation of Medicine:3-SBM																		
+233677	SA:Med22:Foundation of Medicine:4-CPR																		
+967443	SA:Med22:Foundation of Medicine:5-HODI																		
+794391	SA:Med22:Foundation of Medicine:6-NSF																		
+872832	SA:Med22:Foundation of Medicine:7-DEVH																		
+421869	SA:Med22:Foundation of Medicine:All Blocks (Graph View)																		
+966338	SA:Med23:Foundation of Medicine:1-FUND																		
+721872	SA:Med23:Foundation of Medicine:2-BLHD																		
+648667	SA:Med23:Foundation of Medicine:3-SBM																		
+595124	SA:Med23:Foundation of Medicine:4-CPR																		
+216744	SA:Med23:Foundation of Medicine:5-HODI																		
+565251	SA:Med23:Foundation of Medicine:All Blocks (Graph View)																		

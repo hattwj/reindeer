@@ -281,7 +281,10 @@ class EpaMastersController < ApplicationController
           @end_date = "2030-02-18"  #default date
         end
         @wba_epa_data = hf_process_cohort2(params[:permission_group_id], @start_date, @end_date, "WBA")
-        @wba_epa_data = @wba_epa_data.sort_by{ |wba| wba["TotalCount"] }.reverse
+        # @wba_epa_data = @wba_epa_data.sort_by{ |wba| wba["TotalCount"] }.reverse
+        # This treats nil items (or items missing "TotalCount") as having a count of 0
+        @wba_epa_data = @wba_epa_data.sort_by { |wba| wba&.[]("TotalCount") || 0 }.reverse
+
 
         create_file @wba_epa_data, "wba_epa.txt"
         respond_to do |format|

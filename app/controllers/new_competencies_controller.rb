@@ -31,26 +31,29 @@ class NewCompetenciesController < ApplicationController
       preceptor_assesses = PreceptorAssess.where(user_id: params[:user_id]).load_async.map(&:attributes)
       @preceptor_assesses = hf_collect_values(preceptor_assesses)
 
-      if @user.permission_group_id.to_s >= "20"  # Med26 or higher
+      if @user.permission_group_id.to_s >= "20" &&  @user.permission_group_id.to_s <= "21"# Med26 or higher
       # commented out (8/18/2026) the logic to exclude EPA 12 & 13
       #   @wbas = Epa.where(user_id: params[:user_id])
       # else
-        @wbas = Epa.where("epa <> ? and epa <> ? and user_id = ?", "EPA12", "EPA13", params[:user_id])
+        @wbas = Epa.where("user_id = ?", params[:user_id])
+      else @user.permission_group_id.to_s >= "22"
+        @wbas = Epa.where("user_id = ? and epa not in ('EPA12', 'EPA13')", params[:user_id])
       end
       @epas, @epa_hash, @clinical_assessors, @clinical_hash_by_involve, @selected_student, @total_wba_count = hf_get_wbas_new(@wbas)
 
       @official_docs, @no_official_docs, @shelf_artifacts = hf_get_artifacts(@user.email, "Progress Board")
 
-      if ["20", "21", "22"].include? @user.permission_group_id.to_s  # only Med26, Med27, Med28
+      if ["20", "21"].include? @user.permission_group_id.to_s  # only Med26, Med27, Med28
         @epa_hash = Epa.where(user_id: params[:user_id]).group(:epa).order(:epa).count
         #re-arranging the EPAs on the graph by using Slice.
         # Removed EPA12 & EPA13 from @epa.slice on 8/18/2026
-        @epa_hash = @epa_hash.slice("EPA1A&1B", "EPA1A", "EPA1B", "EPA2", "EPA3", "EPA4", "EPA5", "EPA6", "EPA7", "EPA8", "EPA9", "EPA10", "EPA11")
+        @epa_hash = @epa_hash.slice("EPA1A&1B", "EPA1A", "EPA1B", "EPA2", "EPA3", "EPA4", "EPA5", "EPA6", "EPA7", "EPA8", "EPA9", "EPA10", "EPA11", "EPA12", "EPA13")
         # merge with a epa hash with zero count so that we can show it on graph.
         @epa_hash = epa_hash_merge(@epa_hash, @user.permission_group_id)
       else
-        # for Med29, etc..
+        # for Med28, etc..
         @epa_hash = Epa.where("epa <> ? and epa <> ? and user_id = ?", "EPA12", "EPA13", params[:user_id]).group(:epa).order(:epa).count
+        @epa_hash = @epa_hash.slice("EPA1A&1B", "EPA1A", "EPA1B", "EPA2", "EPA3", "EPA4", "EPA5", "EPA6", "EPA7", "EPA8", "EPA9", "EPA10", "EPA11")
       end
 
       @new_epas = hf_new_epa(@comp_new_data_clinical)

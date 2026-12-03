@@ -15,7 +15,6 @@ module OverallProgressesHelper
 
   end
 
-
   def hf_compute_wba_epa(wbas_epas, new_competency)
 #     temp_wbas = init_epas
 #     wbas_epas.each do |key, value|

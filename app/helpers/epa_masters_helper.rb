@@ -1,7 +1,7 @@
 module EpaMastersHelper
 
   EPA_CODES_NEW_EXTRA = ['EPA1A&1B', 'EPA1A', 'EPA1B', 'EPA2', 'EPA3', 'EPA4', 'EPA5', 'EPA6',
-               'EPA7', 'EPA8', 'EPA9', 'EPA10', 'EPA11']
+               'EPA7', 'EPA8', 'EPA9', 'EPA10', 'EPA11', "EPA12", "EPA13"]
 
   EPA_CODES_NEW = ['EPA1A', 'EPA1B', 'EPA2', 'EPA3', 'EPA4', 'EPA5', 'EPA6',
                'EPA7', 'EPA8', 'EPA9', 'EPA10', 'EPA11']
@@ -540,14 +540,20 @@ module EpaMastersHelper
     data = []
 
     students.each do |student|
-        if student.permission_group_id >= 20 #Med27
+        if student.permission_group_id >= 20 && student.permission_group_id <= 21 && student.spec_program.exclude?("PhD") #Med27
+          total_attending = Epa.where("user_id=? and clinical_assessor like ? ", student.id, "%Attending%").count  # Epa table contains WBAs data
+          wba_epa_hash = Epa.where("user_id=?", student.id).group(:epa).count
+          student_epa = count_wbas(epa_codes, wba_epa_hash, total_attending, student.sid, student.full_name, student.matriculated_date, student.new_competency)
+        elsif student.permission_group_id >= 22 && student.spec_program.exclude?("PhD")
           total_attending = Epa.where("user_id=? and clinical_assessor like ? and epa not in ('EPA12', 'EPA13')", student.id, "%Attending%").count  # Epa table contains WBAs data
           wba_epa_hash = Epa.where("user_id=? and epa not in ('EPA12', 'EPA13')", student.id).group(:epa).count
-        else
+          student_epa = count_wbas(epa_codes, wba_epa_hash, total_attending, student.sid, student.full_name, student.matriculated_date, student.new_competency)
+        elsif student.spec_program.exclude?("PhD")
           total_attending = Epa.where("user_id=? and clinical_assessor like ?", student.id, "%Attending%").count  # Epa table contains WBAs data
           wba_epa_hash = Epa.where(user_id: student.id).group(:epa).count
+          student_epa = count_wbas(epa_codes, wba_epa_hash, total_attending, student.sid, student.full_name, student.matriculated_date, student.new_competency)
         end
-        student_epa = count_wbas(epa_codes, wba_epa_hash, total_attending, student.sid, student.full_name, student.matriculated_date, student.new_competency)
+
 
         # temp_hash = {}
         #
@@ -565,7 +571,9 @@ module EpaMastersHelper
         #
         # data.push temp_hash   #student_epa
 
-        data.push student_epa
+        if student_epa.present?
+          data.push student_epa
+        end
 
     end
     return data
@@ -591,7 +599,7 @@ module EpaMastersHelper
     data = []
     uniq_assessors = Epa.pluck(:clinical_assessor).uniq
     students.each do |student|
-          if student.permission_group_id >= 20
+          if student.permission_group_id >= 20 or student.permission_group_id == 7  #mph or phd students
             wbas = User.find_by(id: student.id, new_competency: true).epas.where("epa not in ('EPA12', 'EPA13')")   #Epa.where(user_id: student.id)
           else
             wbas = User.find_by(id: student.id, new_competency: false).epas
@@ -609,13 +617,13 @@ module EpaMastersHelper
 
     if permission_group_id.to_s >= "20" #&& permission_group_id.to_s <= "22" #Med26
       students = User.where(permission_group_id: permission_group_id, new_competency: true).select(:id, :sid, :email, :full_name,
-        :matriculated_date, :new_competency, :permission_group_id).order(:full_name)
+        :matriculated_date, :new_competency, :permission_group_id, :spec_program).order(:full_name)
       epa_codes = getEpaCodes(permission_group_id, new_competency = true)
       # epa_codes.push "EPA12"
       # epa_codes.push "EPA13"
     else
       students = User.where(permission_group_id: permission_group_id, new_competency: false).select(:id, :sid, :email,
-        :full_name, :matriculated_date, :new_competency, :permission_group_id).order(:full_name)
+        :full_name, :matriculated_date, :new_competency, :permission_group_id, :spec_program).order(:full_name)
       epa_codes = getEpaCodes(permission_group_id, new_competency = false)
 
     end
