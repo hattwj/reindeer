@@ -1,0 +1,56 @@
+// Place all the styles related to the searches controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+
+
+.link-to-text-color {
+  color: purple;
+  background-color: inherit;
+  font-weight: bold;
+}
+
+.blue-text {
+  color: #2222c1;
+  font-weight: bold;
+}
+.table1 {
+background: rgba(255,255,255,0.5);
+}
+
+.container a:hover {
+  color: #f55e55;
+  text-decoration: none;
+  background-color: #CAE5FF;
+}
+body {
+  background-color: #F7FAFE;
+}
+
+body {
+  background-size: 100% 100%;
+  background-image: image-url('blue-and-silver-stethoscope-48603.jpg');
+}
+//
+// @media (min-width: 576px) {
+//     .card-columns {
+//         column-count: 2;
+//     }
+// }
+//
+// @media (min-width: 768px) {
+//     .card-columns {
+//         column-count: 3;
+//     }
+// }
+//
+// @media (min-width: 992px) {
+//     .card-columns {
+//         column-count: 4;
+//     }
+// }
+//
+// @media (min-width: 1200px) {
+//     .card-columns {
+//         column-count: 3;
+//     }
+// }

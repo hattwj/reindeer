@@ -1,0 +1,37 @@
+<div class="accordion-item">
+  <% collapse_id = "collapse_#{prefix}" %>
+  <% header_id = "header_#{prefix}" %>
+  <h2 class="accordion-header" id="<%= header_id %>">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#<%= collapse_id %>" aria-expanded="false" aria-controls="<%= collapse_id %>">
+      <strong><%= title %></strong>
+    </button>
+  </h2>
+  <div id="<%= collapse_id %>" class="accordion-collapse collapse" data-bs-parent="#accordionFilters">
+    <div class="accordion-body">
+      <% selected_items = Array(selected_param) %>
+      <table>
+          <% items.each do |item| %>
+            <tr>
+              <td style="width: 300px;">
+                <div class="form-check">
+                  <%= check_box_tag "#{field_name}[]",
+                                    item,
+                                    selected_items.include?(item),
+                                    id: "#{prefix}_#{item.parameterize}",
+                                    class: "form-check-input" %>
+
+                  <%= label_tag "#{prefix}_#{item.parameterize}",
+                                item,
+                                class: "form-check-label" %>
+                </div>
+              </td>
+
+              <td class="text-center">
+                <%= count_hash[item.to_s] %>
+              </td>
+            </tr>
+          <% end %>
+      </table>
+    </div>
+  </div>
+</div>

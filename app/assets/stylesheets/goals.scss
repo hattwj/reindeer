@@ -1,0 +1,371 @@
+// this is so poorly organized. i am deeply sorry.
+
+$dusty:    #e0ccd1;
+$lavendar: #6D7993;
+$overcast: #e1ecf7;
+$paper:    #D5D5D5;
+
+.container-flex, html, body {
+  height: 100%;
+  margin: 0;
+}
+
+.container-flex {
+  display: flex;
+  width: 100%;
+  min-height: 800px;
+  padding: 0;
+  justify-content: space-between;
+}
+
+.horizontal {
+  flex-direction: row;
+}
+
+.container-flex > #cs-goals-nav {
+  flex-shrink: 0;
+  overflow-x: hidden;
+  background-color: $lavendar;
+  width: 250px;  // 55px was the original data
+  transition: width 0.4s ease-in;
+
+  &.open {
+    width: 400px;
+    transition: width 0.4s ease-out;
+    padding: 0 15px 0 0;
+    margin: 0px 0px 15px 0px;
+
+    #cs-sidebar-toggle {
+      text-align: right;
+      font-size: 20px;
+    }
+
+    .system-explanation { max-width: 100%; }
+  }
+
+  ul > li > a,
+  .student-with-goals {
+    font-size: 14px;
+    color: white;
+
+  }
+
+  .list-group.list-group-root > .list-group > .list-group-item {
+    padding-left: 20px;
+  }
+
+  #cs-sidebar-toggle {
+    display: block;
+    text-align: center;
+    font-size: 20px;
+    padding-left: 5px;
+    padding-right: 5px;
+    padding-top: 5px;
+    padding-back: 5px;
+  }
+
+  // text in left nav should truncate when nav is collapsed
+  .flex-child {
+    min-width: 0px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .system-explanation {
+    font-size: 14px;
+    padding-left: 15px;
+    padding-right: 10px;
+    white-space: initial;
+  }
+}
+
+.container-flex > #cs-goals-main {
+  height: 100%;
+  flex: 3 1 auto;
+  order: 2;
+  transition: width 0.7s ease-out;
+  background-color: $paper;
+  -webkit-box-shadow: -5px 0px 5px 0px rgba(0,0,0,0.32);
+  -moz-box-shadow: -5px 0px 5px 0px rgba(0,0,0,0.32);
+  box-shadow: -5px 0px 5px 0px rgba(0,0,0,0.32);
+
+  .goals-header { padding-left: 10px; }
+
+  .table-container {
+    max-height: calc(100% - 435px);
+    overflow-y: auto;
+  }
+
+  .pagination-holder { text-align: center; }
+
+  .pagination-holder > .pagination {
+    margin-top: 15px;
+    margin-bottom: 0px;
+    display: inline-block;
+  }
+
+  #cs-student-select {
+    // padding-left: 10px;
+    // padding-right: 10px;
+    // padding-top: 10px;
+
+
+    > #student-select { width: 25%; }
+  }
+
+  .main-table {
+    margin: 0px 10px 0px 10px;
+    max-width: 98%;
+    // commented this out on 2/2/2022
+    // padding: 35px 70px 50px 90px;
+    > td {
+      vertical-align: middle;
+    }
+  }
+
+  > .general-comments {
+    position: fixed;
+    bottom: 0px;
+    width: 100%;
+    max-height: 300px;
+    padding-left: 24px;
+  }
+
+ .h4-general-comments {
+    font-size: medium;
+    font-weight: bold;
+    padding-left: 20px;
+    padding-bottom: 5px;
+  }
+
+  > .general-comments > .chat-wrapper {
+    position: relative;
+    max-height: 350px;
+
+  }
+
+  > .general-comments > .chat-wrapper > .general-messages {
+    overflow-y: auto;
+    max-height: 180px;
+    position: fixed;
+    bottom: 39px;
+    width: 40%;
+    padding: 0px 65px 30px 10px;
+    background-color: lightblue;
+    transition: width 0.3s ease-in;
+    -webkit-box-shadow: -5px 0px 5px 0px rgba(0,0,0,0.32);
+    -moz-box-shadow: -5px 0px 5px 0px rgba(0,0,0,0.32);
+    box-shadow: -5px 0px 5px 0px rgba(0,0,0,0.32);
+  }
+
+  > .general-comments > .chat-wrapper > .room-speaker {
+    position: fixed;
+    bottom: 0px;
+    width: 100%;
+    padding: 5px 65px 10px 0px;
+  }
+}
+
+.container-flex > #cs-detail {
+  flex-shrink: 0;
+  overflow-x: hidden;
+  background-color: $overcast;
+
+  &:not(.show-detail) {
+    flex: 0 6 auto;
+    order: 3;
+    width: 0px;
+    transition: width 0.3s ease-out;
+
+    // don't wrap text during transition out
+    min-width: 0px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &.show-detail {
+    // commnted flex properties on 1/28/2022
+    //flex: 1 6 auto;
+
+    order: 3;
+    width: 1200px;
+    transition: width 0.3s ease-in;
+    -webkit-box-shadow: -5px 0px 5px 0px rgba(0,0,0,0.32);
+    -moz-box-shadow: -5px 0px 5px 0px rgba(0,0,0,0.32);
+    box-shadow: -5px 0px 5px 0px rgba(0,0,0,0.32);
+  }
+
+  div.dfield_with_errors { display: inline }.detail-header {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 10px;
+
+    h3 { color: $paper; }
+  }
+
+  div.detail-section {
+    display: inline;
+    width: 100%;
+
+    h4 {
+      color: $paper;
+      background-color: $dusty;
+      padding-left: 10px;
+      padding-right: 10px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    // COMMENTED THIS OUT ON 8/22/2025
+    // div {
+    //   font-size: 14px;
+    //   padding-left: 0px;  // control the panel title block
+    //   padding-right: 0px;
+    // }
+
+    // .MyCheckBoxAdvisorOutcomes {
+    //   font-size: 14px;
+    //   padding-left: 20px;  // control the panel title block
+    //   padding-right: 0px;
+    // }
+
+    // .specialty {
+    //   font-size: 14px;
+    //   padding-left: 40px;  // control the panel title block
+    //   padding-right: 0px;
+    // }
+
+  }
+}
+
+@media all and (max-width: 1200px) {
+  .container-flex { flex-direction: column; }
+
+  .container-flex #cs-goals-main,
+  .container-flex #cs-detail {
+    order: 0;
+  }
+
+  .container-flex #cs-goals-nav {
+    flex: 0 1 auto;
+    order: 0;
+    transition: height 0.7s ease-out;
+  }
+
+  .container-flex #cs-goals-main > ul > li { margin-top: 10px; }
+}
+
+.table-controls {
+  margin-top: 5px;
+  margin-bottom: 5px;
+  margin-left: 10px;
+  margin-right: 5px;
+
+  > .search-bar {
+    float: right;
+    margin-right: 10px;
+  }
+
+  > .complete-checkbox {
+    float: right;
+    margin-right: 5px;
+    font-size: 16px;
+  }
+}
+
+.title-inline { display: inline; }
+
+.goal-tabs {
+  padding-left: 10px;
+}
+
+.spinner-holder {
+  position: relative;
+
+  img {
+    display: block;
+    margin: auto;
+    margin-top: 50%;
+  }
+}
+
+.grayed-out {
+  opacity: 0.7;
+}
+.field_with_errors {
+   display: inline
+ }
+
+.panel-heading {
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
+ .panel-title > a:before {
+     float: right !important;
+     font-family: FontAwesome;
+     content:"\f068";
+     padding-right: 5px;
+ }
+ .panel-title > a.collapsed:before {
+     float: right !important;
+     content:"\f067";
+ }
+ .panel-title > a:hover,
+ .panel-title > a:active,
+ .panel-title > a:focus  {
+     text-decoration:none;
+ }
+
+ .link-to-text-color {
+   background-color: #D8A7B1;
+   font-weight: bold;
+ }
+
+ .card-body-color2 {
+  background-color: #201f712e;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 0.0rem;
+}
+
+.card-body-color {
+ background-color: #D8BFD8;
+}
+
+/* Style the caret/arrow */
+.caret {
+  cursor: pointer;
+  user-select: none; /* Prevent text selection */
+}
+
+/* Create the caret/arrow with a unicode, and style it */
+.caret::before {
+  content: "\25B6";
+  color: black;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+/* Rotate the caret/arrow icon when clicked on (using JavaScript) */
+.caret-down::before {
+  transform: rotate(90deg);
+}
+
+/* Hide the nested list */
+.nested {
+  display: none;
+}
+
+/* Show the nested list when the user clicks on the caret/arrow (with JavaScript) */
+.active {
+  display: block;
+}
+.table th, .table td {
+    padding: 0.25rem;
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+}

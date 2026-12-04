@@ -1,0 +1,19 @@
+<div class="modal-dialog modal-xl modal-meeting-top" role="document" >
+  <div class="modal-content">
+    <div class="modal-header" id="newMeetingModal">
+      <h4 class="modal-title title-inline" id="newMeetingModalLabel">New Meeting - <b><font color="blue"><%= hf_get_label(current_user) %> </font></b> </h4>
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+        Close
+      </button>
+    </div>
+
+    <div class="modal-body row modal-meeting">
+      <div class="container col-sm-12">
+        <%= render partial: "coaching/meetings/meeting_form", locals: { student: @student, advisor_type: @advisor_type, advisor_id: @advisor_id} %>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+  </div>
+</div>

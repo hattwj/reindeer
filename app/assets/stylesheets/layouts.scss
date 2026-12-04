@@ -1,6 +1,8 @@
 #page-content{
     background-color: #fff;
     padding-bottom: 150px;
+    min-height: 100%;
+    margin-top: -1px;
 }
 
 .layout-full-width{
@@ -9,3 +11,12 @@
 
     }
 }
+
+#page-content-height {
+    background-color: #fff;
+    padding-bottom: 150px;
+    height: 100%;
+    margin-top: -1px;
+}
+a:hover { text-decoration: none; }
+a:active { text-decoration: none; }

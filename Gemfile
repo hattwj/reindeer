@@ -1,147 +1,146 @@
-source 'https://rubygems.org'
+source "https://rubygems.org"
+git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-##############################
-# Main
-##############################
-gem 'bundler', '>= 1.8.4'
-# Rails version
-gem 'rails', '~> 4.2'
-gem 'rdoc' # documentation
-# Database
-gem 'pg'
-gem 'composite_primary_keys'
+########################################
+# Core
+########################################
+gem "rails", ">= 7.2.3.1"
+gem "bundler"
+gem "pg"
+gem "bcrypt", ">= 3.1.22"
+gem "rdoc"
+gem "psych", "< 4"
 
-# Record Versioning
-gem 'paper_trail'
-# lime survey db interaction
-gem 'php-serialize'
+########################################
+# Sprockets (Rails 7.1 still supports it)
+########################################
+gem "sprockets-rails"     # REQUIRED for your asset pipeline gems
+gem "sassc-rails"         # Rails 7.1 supports SassC
+gem "coffee-rails"        # Works only with Sprockets
 
-##############################
-# Admin/Config/Security
-##############################
-# Administration Panel
-gem 'rails_admin'#, '~> 0.6.7'
+########################################
+# Admin / Auth / Config
+########################################
+gem "rails_admin", "~> 3.3"
+gem "rails_admin_import", "~> 3.0"
+gem "settingslogic"
+gem "cancancan"
+gem "devise", ">= 5.0.4"
+gem "devise_ldap_authenticatable"
+gem "lograge"
 
-# Needed until we migrate to strong-parameters
-gem 'protected_attributes'
+########################################
+# JavaScript / CSS (Sprockets-based)
+########################################
+gem "jquery-rails"
+gem "jquery-ui-rails", "~> 8.0.0"
+gem "jquery_context_menu-rails"
+gem "momentjs-rails"
+gem "fullcalendar-rails"
+gem "select2-rails"
+gem "font-awesome-rails"
+gem "highcharts-rails"
+gem "lazy_high_charts"
+gem "jquery-datatables"
+gem "datejs-rails", "~> 2.0.1"
+gem "twitter-bootstrap-rails", ">= 5.3.0"   # Bootstrap 3/4 via Sprockets
+gem "bootstrap", "~> 5.3.2"     # If you want Bootstrap 5 via CSS bundling or CDN
+gem "flatpickr"
+gem "popper_js", ">= 2.11.8", "< 3"
 
-# Config file loader
-# see ./lib/settings.rb and ./config/settings.yml for details
-gem 'settingslogic'
+########################################
+# Asset Pipeline Enhancements
+########################################
+gem "autoprefixer-rails"
+gem "dartsass-rails"            # Optional: Dart Sass compiler
 
-# Authorization
-gem 'cancancan'
+########################################
+# Forms / UI
+########################################
+gem "simple_form"
+gem "cocoon"
+gem "nested_form_fields"
 
-# Authentication
-gem "devise"
-# LDAP
-gem 'devise_ldap_authenticatable'
-# Prevent Excessive log file information
-gem 'lograge'
+########################################
+# Pagination
+########################################
+gem "kaminari"
+gem "will_paginate", "~> 3.1"
 
-##############################
-# JavaScript and CSS
-##############################
+########################################
+# File Uploads / Active Storage
+########################################
+gem "image_processing"
+gem "activestorage-validator", "~> 0.1.0"
+gem "active_storage_drag_and_drop"
 
-gem 'sass-rails'#, '~> 4.0.0'
-gem 'coffee-rails'
-gem 'uglifier'
+########################################
+# Utilities
+########################################
+gem "gon"
+gem "prawn"
+gem "csv"
+gem "csv_hasher"
+gem "xsv"
+gem "fast_page"
+gem "aes"
+gem "httparty"
+gem "timeout"
+gem "nokogiri"
+gem "net-imap", ">= 0.4.20"
+gem "rails-html-sanitizer", ">= 1.6.1"
+gem "icalendar", ">= 2.12.2"
+gem "rufus-scheduler"
+#gem "statistics2"
+gem "distribution"  # instead of 'statistics2'
+gem "prime"
+gem "descriptive-statistics"
+gem "php-serialize"
+gem "paper_trail"
+gem "bigdecimal"
+gem "utf8-cleaner"
+########################################
+# Importmap (Rails 7.1 supports it)
+########################################
+gem "importmap-rails", "~> 2.0"
 
-# jquery
-gem 'jquery-rails'
-gem 'jquery-ui-rails'
-
-# - Breaks:
-#   -- dashboard
-#   -- reports/filter
-#   -- reports/graph
-#gem 'turbolinks'
-
-# CSS / js
-gem 'bootstrap-sass'#, '~> 3.1.1.1'
-# Random bug:
-# Error encountered while saving cache (".....") can't dump anonymous class
-# http://stackoverflow.com/questions/22276991/heroku-error-encountered-while-saving-cache
-gem 'sass'#, '~> 3.2.13'
-
-##############################
-# UI: Charts
-##############################
-
-gem 'json'
-gem 'gon'
-
-##############################
-# UI: Forms
-##############################
-
-# Dynamic Forms
-gem 'cocoon'
-gem 'simple_form'
-
-##############################
-# UI: Misc
-##############################
-
-# Static Pages
-gem 'high_voltage'
-# Statistics
-gem 'descriptive-statistics'
-
-gem 'smart_listing'
-
-##############################
-# Analysis
-##############################
-gem 'statistics2'
-
-##############################
-# Environments
-##############################
-
-group :test do
-    gem 'minitest-rails'
-    gem "minitest-rails-capybara"
-    gem 'rails-perftest'
-    gem "factory_girl_rails", "~> 4.0"
-    gem "faker"
+########################################
+# Development & Test
+########################################
+group :development, :test do
+  gem "rspec-rails"
+  gem "capybara"
+  gem "rails-perftest"
+  gem "factory_bot_rails"
+  gem "faker"
+  gem "rails-controller-testing"
+  gem "letter_opener"
 end
 
-group :test, :development do
-    if RUBY_VERSION =~ /^1.9.3/
-        # Better error messages in development
-        gem 'better_errors', '~> 1.1'
-    elsif RUBY_VERSION =~ /^2./
-        gem 'better_errors'
-        gem 'pry-rails'
-        gem 'stackprof'
-        gem 'ruby-prof'
-    end
-
+group :development do
+  gem "better_errors"
+  gem "byebug"
+  gem "rack-mini-profiler", require: false
+  gem "rack", ">= 2.2.12"
+  gem "webrick", ">= 1.8.2"
+  gem "puma", '~> 7.2.1'
+  gem "rails_layout"
+  gem "awesome_print"
+  gem "binding_of_caller"
+  gem "redcarpet"
+  gem "guard"
+  gem "guard-rspec"
+  gem "bullet"
 end
 
 group :production do
-    # Send emails to admin when an error occurs
-    gem 'exception_notification'
+  gem "exception_notification"
 end
 
-# To use debugger
-group :development do
-    gem "rack-mini-profiler", require: false
-    gem 'flamegraph'
-    gem 'webrick'
-    gem 'thin'
-    gem 'rails_layout'
-    gem 'awesome_print'
-    gem 'byebug'
+gem "mini_racer"
+gem "whenever", require: false
+gem "pdf-reader"
+gem "jbuilder"
 
-    # Interactive debugging from the web
-    gem 'binding_of_caller'#, :platforms=>[:ruby_19, :ruby_22]
-    gem 'redcarpet'
-    gem "twitter-bootstrap-rails"
-end
-
-source 'https://rails-assets.org' do
-  gem 'rails-assets-select2'
-  gem 'rails-assets-simplemde'
-end
+#gem "stimulus-rails", "~> 1.3"
+#gem "turbo-rails"

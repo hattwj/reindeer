@@ -2,11 +2,14 @@
 # See https://github.com/svenfuchs/rails-i18n/tree/master/rails%2Flocale for starting points.
 
 en:
+  date:
+    formats:
+      default: "%m-%d-%Y"
   hello: "Hello world"
   activerecord:
       models:
           assignment/assignment_comment: comment
-          assignment/user_assignment: task
+          assignment/user_assignment: competency
       errors:
           models:
               survey_assignment:

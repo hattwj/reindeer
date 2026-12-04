@@ -1,9 +1,6 @@
 # Load the Rails application
 require File.expand_path('../application', __FILE__)
 
-# Pre-initialization check
-
-
 # Initialize the rails application
 Rails.application.initialize!
 
@@ -14,3 +11,7 @@ ActiveRecord::SchemaDumper.ignore_tables = [
   /p4_/,
   /^#{LimeExt.table_prefix}/
 ]
+
+ActionView::Base.field_error_proc = Proc.new do |html_tag, instance|
+  html_tag.html_safe
+end

@@ -4,18 +4,32 @@
 //= require charts
 //= require gridster/jquery.gridster.css
 $contrast-color: red;
+//commented out 2/20/2024
+// #nav-bar{
+//     border-bottom: 0px;
+// }
+// #nav-links > ul > li.active{
+//     border-bottom: 3px solid $contrast-color;
+// }
 
-#nav-bar{
-    border-bottom: 0px;
+body.theme-waterfront-fog{
+    #dashboard-controls{background-color: rgba(250, 250, 250, 0.9);}
+    // Background image
+    background: #222 url('dashboard/themes/waterfront-fog.jpg') no-repeat center center fixed;
+    // Widget area transparency
+    div.gridster li.gs-w{background-color: rgba(220, 220, 220, 0.6);}
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    .inner-widget-container{
+        color:#222;
+    }
 }
-#nav-links > ul > li.active{
-    border-bottom: 3px solid $contrast-color;
-}
-
 body.theme-oregon-coast{
     #dashboard-controls{background-color: rgba(250, 250, 250, 0.9);}
     // Background image
-    background: #222 image-url('dashboard/themes/oregon_coast.jpg') no-repeat center center fixed;
+    background: #222 url('dashboard/themes/oregon_coast.jpg') no-repeat center center fixed;
     // Widget area transparency
     div.gridster li.gs-w{background-color: rgba(220, 220, 220, 0.6);}
     -webkit-background-size: cover;
@@ -23,13 +37,13 @@ body.theme-oregon-coast{
     -o-background-size: cover;
     background-size: cover;
     .inner-widget-container{
-        color:#222;    
+        color:#222;
     }
 }
-body.theme-starry-night{
+body.theme-tillikum{
     #dashboard-controls{background-color: rgba(250, 250, 250, 0.9);}
     // Background image
-    background: #222 image-url('dashboard/themes/starry_night.jpg') no-repeat center center fixed;
+    background: #222 url('dashboard/themes/tillikum.jpg') no-repeat center center fixed;
     // Widget area transparency
     div.gridster li.gs-w{background-color: rgba(220, 220, 220, 0.6);}
     -webkit-background-size: cover;
@@ -37,78 +51,112 @@ body.theme-starry-night{
     -o-background-size: cover;
     background-size: cover;
     .inner-widget-container{
-        color:#222;    
+        color:#222;
+    }
+}
+body.theme-ncg-2070{
+    #dashboard-controls{background-color: rgba(250, 250, 250, 0.9);}
+    // Background image
+    background: #222 url('dashboard/themes/ncg-2070.jpg') no-repeat center center fixed;
+    // Widget area transparency
+    div.gridster li.gs-w{background-color: rgba(220, 220, 220, 0.6);}
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    .inner-widget-container{
+        color:#222;
     }
 }
 body.theme-bokeh{
-    background: #FF7F50 image-url('dashboard/themes/bokeh.jpg') no-repeat center center fixed;
+    background: #FF7F50 url('dashboard/themes/bokeh.jpg') no-repeat center center fixed;
     #dashboard-controls{background-color: rgba(220, 220, 220, 0.8);}
     div.gridster li.gs-w{background-color: rgba(220, 170, 170, 0.7);}
     -webkit-background-size: cover;
     -moz-background-size: cover;
     -o-background-size: cover;
-    background-size: cover; 
+    background-size: cover;
 }
 body.theme-sunset{
-    background: #332D4F image-url('dashboard/themes/sunset.jpg') no-repeat center center fixed;
+    background: #332D4F url('dashboard/themes/sunset.jpg') no-repeat center center fixed;
     -webkit-background-size: cover;
     -moz-background-size: cover;
     -o-background-size: cover;
-    background-size: cover; 
-}
-body.theme-mt-hood{
-    background: #332D4F image-url('dashboard/themes/oregon_mt_hood.jpg') no-repeat center center fixed;
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
-    background-size: cover; 
+    background-size: cover;
 }
 body.theme-glass{
-    background: #1E4353 image-url('dashboard/themes/blue_green_glass_eye.jpg') no-repeat center center fixed;
+    background: #1E4353 url('dashboard/themes/blue_green_glass_eye.jpg') no-repeat center center fixed;
     #dashboard-controls{background-color: rgba(140, 210, 140, 0.8);}
     div.gridster li.gs-w{background-color: rgba(140, 210, 140, 0.7);}
     -webkit-background-size: cover;
     -moz-background-size: cover;
     -o-background-size: cover;
-    background-size: cover; 
+    background-size: cover;
 }
 body.theme-blue-sky{
-    background: #1E4353 image-url('dashboard/themes/blue_sky.jpg') no-repeat center center fixed;
+    background: #1E4353 url('dashboard/themes/blue_sky.jpg') no-repeat center center fixed;
     -webkit-background-size: cover;
     -moz-background-size: cover;
     -o-background-size: cover;
-    background-size: cover; 
+    background-size: cover;
 }
 body.theme-blue-swirl{
-    background: #1E4353 image-url('dashboard/themes/blue_swirl.jpg') no-repeat center center fixed;
+    background: #1E4353 url('dashboard/themes/blue_swirl.jpg') no-repeat center center fixed;
     // Widget area transparency
     div.gridster li.gs-w{background-color: rgba(220, 220, 220, 0.8);}
     -webkit-background-size: cover;
     -moz-background-size: cover;
     -o-background-size: cover;
-    background-size: cover; 
+    background-size: cover;
 }
 body.theme-grid{
-    background: #1E4353 image-url('dashboard/themes/grid.jpg') no-repeat center center fixed;
+    background: #1E4353 url('dashboard/themes/grid.jpg') no-repeat center center fixed;
     #dashboard-controls{background-color: rgba(240, 240, 240, 0.8);}
     div.gridster li.gs-w{background-color: rgba(220, 220, 220, 0.8);}
     -webkit-background-size: cover;
     -moz-background-size: cover;
     -o-background-size: cover;
-    background-size: cover; 
+    background-size: cover;
 }
 body.theme-fog{
-    background: #1E4353 image-url('dashboard/themes/fog.jpg') no-repeat center center fixed;
+    background: #1E4353 url('dashboard/themes/fog.jpg') no-repeat center center fixed;
     #dashboard-controls{background-color: rgba(250, 250, 250, 0.9);}
     div li.gs-w {background-color: rgba(130, 120, 190, 0.3);}
     -webkit-background-size: cover;
     -moz-background-size: cover;
     -o-background-size: cover;
-    background-size: cover; 
+    background-size: cover;
 }
 body.theme-black{
-    background: #000;    
+    background: #000;
 }
+
+body.theme-crocus{
+    background: #1E4353 url('dashboard/themes/Crocus_Wallpaper_by_Roy_Tanck.jpg') no-repeat center center fixed;
+}
+
+body.theme-flora{
+    background: #1E4353 url('dashboard/themes/Flora_by_Marek_Koteluk.jpg') no-repeat center center fixed;
+}
+body.theme-halifax{
+    background: #1E4353 url('dashboard/themes/Halifax_Sunset_by_Vlad_Drobinin.jpg') no-repeat center center fixed;
+}
+body.theme-manhattan{
+    background: #1E4353 url('dashboard/themes/Manhattan_Sunset_by_Giacomo_Ferroni.jpg') no-repeat center center fixed;
+}
+body.theme-passion{
+    background: #1E4353 url('dashboard/themes/passion_flower_by_Irene_Gr.jpg') no-repeat center center fixed;
+}
+body.theme-spring{
+    background: #1E4353 url('dashboard/themes/Spring_by_Peter_Apas.jpg') no-repeat center center fixed;
+}
+body.theme-spring{
+    background: #1E4353 url('dashboard/themes/Spring_by_Peter_Apas.jpg') no-repeat center center fixed;
+}
+body.theme-edonias{
+    background: #1E4353 url('dashboard/themes/The_Land_of_Edonias.jpg') no-repeat center center fixed;
+}
+
 .radio-select{
     a:hover,li:hover{background-color:#dfdfdf;}
     li{ white-space:nowrap;
@@ -133,23 +181,24 @@ body.theme-black{
         &:hover{background-color: #dfdfdf;}
     }
 }
-.inner-widget-container .widget-controls{
-    .navbar-collapse.collapse {
-        display: block!important;
-    }
-    
-    .navbar-nav>li, .navbar-nav {
-        float: left !important;
-    }
-     
-    .navbar-nav.navbar-right:last-child {
-        margin-right: -15px !important;
-    }
-    
-    .navbar-right {
-        float: right!important;
-    }    
-}
+//commented out 2/20/2024
+// .inner-widget-container .widget-controls{
+//     .navbar-collapse.collapse {
+//         display: block!important;
+//     }
+//
+//     .navbar-nav>li, .navbar-nav {
+//         float: left !important;
+//     }
+//
+//     .navbar-nav.navbar-right:last-child {
+//         margin-right: -15px !important;
+//     }
+//
+//     .navbar-right {
+//         float: right!important;
+//     }
+// }
 
 .widget-resize-hook{
     -ms-transform-origin: 0 0;
@@ -168,10 +217,11 @@ body.theme-black{
     cursor: pointer;
     cursor: hand;
 }
-#dashboard-navbar-collapse > ul:nth-child(1) > li{
-    cursor: pointer;
-    cursor: hand;
-}
+//commented out 2/20/2024
+// #dashboard-navbar-collapse > ul:nth-child(1) > li{
+//     cursor: pointer;
+//     cursor: hand;
+// }
 
 div.gridster{
     margin-top:20px;
@@ -185,7 +235,7 @@ div.gridster{
                 display: none;
             }
         }
-    }  
+    }
     ul{list-style-type: none;}
     .navbar{
         .container-fluid{padding-left:7px;}
@@ -194,7 +244,7 @@ div.gridster{
         a{padding:5px;}
     }
     .navbar-nav.navbar-right:last-child, .navbar-right {
-        margin-right: -7px;    
+        margin-right: -7px;
     }
 }
 
@@ -249,6 +299,25 @@ body#dashboard{
     width:80%;
 }
 
+.opaque-image {
+  opacity: 0.25;
+}
+.wrapper {
+  display: flex;
+  grid-gap:10px;
+  flex-wrap: wrap;
+
+  }
+  .column {
+   float: left;
+   width: 50%;
+ }
+ .column-fom {
+  float: left;
+  width: 33.33%;
+ }
+
+
 
 #modal_blank{
     .widget-title-container {
@@ -262,3 +331,103 @@ body#dashboard{
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 1px 0 0 0;
+}
+
+
+/* Float four columns side by side */
+.column {
+  float: left;
+  width: 25%;
+  padding: 0 10px;
+}
+
+/* Remove extra left and right margins, due to padding in columns */
+.row {margin: 0 -5px;}
+
+/* Clear floats after the columns */
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Style the counter cards */
+.card {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2); /* this adds the "card" effect */
+  padding: 16px;
+  background-color: #f1f1f1;
+}
+
+/* Responsive columns - one column layout (vertical) on small screens */
+@media screen and (max-width: 600px) {
+  .column {
+    width: 100%;
+    display: block;
+    margin-bottom: 20px;
+  }
+}
+
+.scroll {
+    max-height: 800px;
+    overflow-y: auto;
+}
+
+/* Remove default bullets */
+ul, #myUL {
+  list-style-type: none;
+}
+
+/* Remove margins and padding from the parent ul */
+#myUL {
+  margin: 0;
+  padding: 0;
+}
+
+/* Style the caret/arrow */
+.caret {
+  cursor: pointer;
+  user-select: none; /* Prevent text selection */
+}
+
+/* Create the caret/arrow with a unicode, and style it */
+.caret::before {
+  content: "\25B6";
+  color: black;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+/* Rotate the caret/arrow icon when clicked on (using JavaScript) */
+.caret-down::before {
+  transform: rotate(90deg);
+}
+
+/* Hide the nested list */
+.nested {
+  display: none;
+}
+
+/* Show the nested list when the user clicks on the caret/arrow (with JavaScript) */
+.active {
+  display: block;
+}
+.table th, .table td {
+    padding: 0.25rem;
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+}
+.dropdown-menu {
+  min-width: 1rem;
+  max-width: 300px;
+}
+
+a:hover { text-decoration: none; }
+a:active { text-decoration: none; }

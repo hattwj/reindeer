@@ -1,0 +1,38 @@
+
+  <div class="d-flex justify-content-center w-100">
+    <div class="card shadow-sm w-100" style="max-width: 1200px;">
+      <div class="card-header bg-primary text-white">
+        <h5 class="card-title mb-0">FoM - Send Alerts</h5>
+      </div>
+      <div class="card-body">
+        <%= form_with url: send_alerts_fom_exams_path, method: :get, data: { turbo_frame: "alerts_results" } do |f| %>
+          <div class="d-flex align-items-center gap-3 flex-wrap">
+
+            <%# Label - mb-0 removes the bottom margin %>
+            <%= label_tag :uniq_cohort, "Cohort", class: "form-label fw-bold mb-0" %>
+
+            <%# Dropdown %>
+            <div style="max-width: 250px; flex-grow: 1;">
+              <%= select_tag :uniq_cohort,
+                  options_for_select(@permission_groups.map{|g| [g.title, g.id]}, params[:uniq_cohort]),
+                  class: "form-select",
+                  prompt: "Please Select a Cohort" %>
+            </div>
+
+            <%# Submit Button %>
+            <%= f.submit 'Submit', class: "btn btn-sm btn-primary" %>
+          </div>
+        <% end %>
+
+    </div>
+  </div>
+</div>
+
+<br />
+
+<%# CHANGED turbo-frame to a normal div container %>
+<div id="alerts_results" class="w-100">
+  <div class="d-flex justify-content-center w-100">
+    <%= render "fom_exams/send_alerts_list", user_ids: @user_ids, cohort_ids: @cohort_ids %>
+  </div>
+</div>

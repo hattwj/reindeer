@@ -1,0 +1,102 @@
+
+    <div class="card shadow-sm w-100" style="max-width: 1200px;">
+      <div class="card-header bg-secondary text-white">
+        <h5 class="card-title mb-0">Alert Details</h5>
+      </div>
+      <div class="card-body">
+        <%= form_with url: send_alerts_fom_exams_path, method: :post, local: true, class: "needs-validation" do |f| %>
+
+          <div class="row g-3">
+            <%# Cohort - Read Only %>
+            <div class="col-md-4">
+              <%= label_tag :selected_cohort, "Cohort", class: "form-label fw-bold" %>
+              <%= text_field_tag :selected_cohort, params[:uniq_cohort],
+                  class: "form-control bg-light" %>
+            </div>
+
+            <%# From %>
+            <div class="col-md-4">
+              <%= label_tag :from, "From", class: "form-label fw-bold" %>
+              <%= email_field_tag :from, "UMEAssessments@ohsu.edu", class: "form-control" %>
+            </div>
+
+            <%# Subject %>
+            <div class="col-md-4">
+              <%= label_tag :subject, "Subject", class: "form-label fw-bold" %>
+              <%= text_field_tag :subject, "REDEI Grades", class: "form-control" %>
+            </div>
+
+            <%# Body Message %>
+            <div class="col-12">
+              <%= label_tag :body_message, "Body Message", class: "form-control-label fw-bold" %>
+
+              <%# Define your default text as a string variable %>
+              <% default_text = "Your Fundamentals (FUND) week 4 scores are viewable on REDEI.</br></br>" %>
+
+              <%= text_area_tag :body_message, default_text, rows: 5, class: "form-control shadow-sm", placeholder: "Enter email body..." %>
+            </div>
+
+            <%# Controls %>
+            <div class="col-12 d-flex align-items-center gap-3">
+              <div class="form-check form-switch">
+                <%= check_box_tag "checkAll", "checkAll", false, class: "form-check-input", id: "checkAll" %>
+                <%= label_tag :checkAll, "Select All Students", class: "form-check-label fw-bold" %>
+              </div>
+              <%= button_tag type: "submit", id: "SendAlerts", class: "btn btn-primary px-4" do %>
+                <i class="bi bi-send me-2"></i> Send Alerts
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+
+        <% if user_ids.present? %>
+          <div class="table-responsive mt-4">
+            <table class="table table-hover align-middle border">
+              <thead class="table-light">
+                <tr>
+                  <th>Full Name</th>
+                  <th>Email Address</th>
+                  <th class="text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <%# Students with Checkboxes %>
+                <% user_ids.each do |user_id| %>
+                  <% user = User.find(user_id) %>
+                  <tr>
+                    <td><%= user.full_name %></td>
+                    <td><%= user.email %></td>
+                    <td class="text-center text-muted small">Automatic</td>
+                  </tr>
+                <% end %>
+
+                <%# TSO Staff (Visual separation) %>
+                <tr class="table-secondary small">
+                  <td colspan="3 text-uppercase fw-bold"><b>TSO Recipients (CC)</b></td>
+                </tr>
+                <% @tso_emails.each do |tso| %>
+                  <% data = tso.values.first %>
+                  <tr>
+                    <td class="fw-bold"><%= data["name"] %></td>
+                    <td><%= data["email"] %></td>
+                    <td class="text-center text-muted small">Automatic</td>
+                  </tr>
+                <% end %>
+                <tr class="table-secondary small">
+                  <td colspan="3 text-uppercase fw-bold"><b>Cohort Emails (CC)</b></td>
+                </tr>
+                <% cohort_ids.each do |user_id| %>
+                  <% user = User.find(user_id) %>
+                  <tr>
+                    <td><%= user.full_name %></td>
+                    <td><%= user.email %></td>
+                    <td class="text-center text-muted small">Automatic</td>
+                  </tr>
+                <% end %>
+
+              </tbody>
+            </table>
+          </div>
+        <% end %>
+      </div>
+    </div>
